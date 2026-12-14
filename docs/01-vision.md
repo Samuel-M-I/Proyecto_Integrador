@@ -12,12 +12,12 @@ Muchos estudiantes y perfiles técnicos encuentran en las asesorías académicas
 - **Incumplimiento en las entregas.** No hay claridad ni trazabilidad suficiente para asegurar que el Freelancer o tutor cumpla con lo pactado.
 
 
-## La solución: {Nombre de la página web}
+## La solución: TutoNet
 
-**{Nombre de la página web}** es una aplicación web que actúa como mediador entre tutores, Freelancer y clientes, centralizando la disponibilidad, la reputación mediante alias e historial, y el seguimiento de acuerdos por etapas.
+**TutoNet** es una aplicación web que actúa como mediador entre tutores, Freelancer y clientes, centralizando la disponibilidad, la reputación mediante alias e historial, y el seguimiento de acuerdos por etapas.
 
 > **Declaración de visión**  
-> Para **estudiantes y clientes que buscan asesorías o apoyo en tareas/proyectos, junto con tutores y Freelancer que ofrecen estos servicios**, **{Nombre de la página web}** es una **aplicación web** que **organiza la agenda, respalda la reputación con alias e historial de entregas, y coordina el avance mediante confirmaciones por etapas**. A diferencia de gestionar todo por chats sueltos o grupos informales, **mantiene un flujo ordenado, protege la identidad pública del colaborador y deja trazabilidad de cada hito acordado**.
+> Para **estudiantes y clientes que buscan asesorías o apoyo en tareas/proyectos, junto con tutores y Freelancer que ofrecen estos servicios**, **TutoNet** es una **aplicación web** que **organiza la agenda, respalda la reputación con alias e historial de entregas, y coordina el avance mediante confirmaciones por etapas**. A diferencia de gestionar todo por chats sueltos o grupos informales, **mantiene un flujo ordenado, protege la identidad pública del colaborador y deja trazabilidad de cada hito acordado**.
 
 ## Usuarios
 

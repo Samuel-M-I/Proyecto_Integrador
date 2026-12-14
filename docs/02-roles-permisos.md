@@ -1,6 +1,6 @@
 # 02 Roles y permisos
 
-{Nombre de la pag} usa **control de acceso basado en roles (RBAC multi-rol)**. Cada usuario puede tener más  de un rol; para determinar cuál está usando el frontend tendrá un switch de modo.
+TutoNet usa **control de acceso basado en roles (RBAC multi-rol)**. Cada usuario puede tener más  de un rol; para determinar cuál está usando el frontend tendrá un switch de modo.
 
 | Rol  | Código en el sistema | Cómo se crea |
 |---|---|---|
