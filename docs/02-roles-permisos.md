@@ -1,12 +1,12 @@
 # 02 Roles y permisos
 
-{Nombre de la pag} usa **control de acceso basado en roles con mutiples roles (RBAC multi-rol)**. Cada Usuario puede tener más  de un rol, para determinar cual esta usando el forntend tendra un switch de modo.
+{Nombre de la pag} usa **control de acceso basado en roles (RBAC multi-rol)**. Cada usuario puede tener más  de un rol; para determinar cuál está usando el frontend tendrá un switch de modo.
 
 | Rol  | Código en el sistema | Cómo se crea |
 |---|---|---|
 | **Administrador** | `admin` | Con el script *seed*. |
-| **Tutor** | `Tutor` | Lo crea el usuario al registrarse |
-| **Freelancer** | `Freelancer` | Lo crea el usuario al registrarse |
+| **Tutor** | `tutor` | Lo crea el usuario al registrarse |
+| **Freelancer** | `freelancer` | Lo crea el usuario al registrarse |
 | **Cliente** | `client`  | Lo crea el usuario al registrarse |
 
 ## Matriz de Permisos
@@ -15,7 +15,7 @@
 
 | Recurso / acción | Administrador | Tutor | Freelancer | Cliente |
 |---|:-:|:-:|:-:|:-:|
-|**Usuarios y Roles:** asignar, editar o suspender cuentas: crear, editar o desactivar | ✅ | ❌ | ❌ | ❌ |
+|**Usuarios y Roles:** asignar, editar o suspender cuentas| ✅ | ❌ | ❌ | ❌ |
 |**Usuarios:** ver datos reales internos (nombre/correo) | ✅ | 🔒 | 🔒 | 🔒 |
 | **Perfil de Tutor:** crear o editar perfil y disponibilidad | ✅ | 🔒 | ❌ | ❌ |
 | **Perfil de Tutor:** ver catálogo y horarios disponibles| ✅ | ✅ | ✅ | ✅ |
@@ -43,14 +43,14 @@
 3. **Prohibición de auto-operación y auto-calificación:** Un usuario no puede crear solicitudes para sí mismo, aceptar o realizar trabajos/asesorías propias, ni calificarse a sí mismo (tampoco si posee múltiples roles en la misma cuenta).
 4. **Aislamiento de identidad del Freelancer:** Cuando un usuario opera como Freelancer, el sistema nunca debe exponer su nombre real, correo o datos personales a clientes ni en vistas públicas; su identidad visible es únicamente su alias.
 5. **No correlación entre roles:** Si un mismo usuario tiene asignados los roles de Tutor y Freelancer, la plataforma no debe vincular ni mostrar públicamente ambos perfiles como pertenecientes a la misma persona.
-6. **Alias único y protegido tras historial:** El alias del desarrollador debe ser único y no podrá modificarse libremente una vez tenga acuerdos completados, evitando que se borre su historial o reputación.
+6. **Alias único y protegido tras historial:** El alias del Freelancer debe ser único y no podrá modificarse libremente una vez tenga acuerdos completados, evitando que se borre su historial o reputación.
 
 ### Ciclo de vida del acuerdo y pagos por etapas
 
 1. **Secuencia estricta de estados:** Un acuerdo debe avanzar en orden por sus etapas sin saltos:
-    - Solicitud aceptada $\rightarrow$ 50 % reportado por Cliente $\rightarrow$ 50 % confirmado por Colaborador (`EN PROGRESO`).
+    - Solicitud aceptada $\rightarrow$ 50 % reportado por Cliente $\rightarrow$ 50 % confirmado por Tutor/Freelancer (`EN PROGRESO`).
     - Carga de entregable o asesoría realizada (`ENTREGADO`).
-    - 50 % final reportado por Cliente $\rightarrow$ 50 % final confirmado por Colaborador (`CERRADO`).
+    - 50 % final reportado por Cliente $\rightarrow$ 50 % final Tutor/Freelancer por Colaborador (`CERRADO`).
 2. **Congelamiento de condiciones tras aceptación:** Una vez aceptado el acuerdo y confirmado el anticipo, el alcance acordado y el monto pactado no pueden alterarse unilateralmente.
 3. **Cancelación controlada:** La cancelación sin fricción solo aplica antes de confirmar el anticipo inicial; si el acuerdo ya está EN `PROGRESO` o `ENTREGADO`, el cambio requiere escalar a una incidencia.
 

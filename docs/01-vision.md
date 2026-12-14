@@ -12,7 +12,7 @@ Muchos estudiantes y perfiles técnicos encuentran en las asesorías académicas
 - **Incumplimiento en las entregas.** No hay claridad ni trazabilidad suficiente para asegurar que el Freelancer o tutor cumpla con lo pactado.
 
 
-## La solucion: {Nombre de la página web}
+## La solución: {Nombre de la página web}
 
 **{Nombre de la página web}** es una aplicación web que actúa como mediador entre tutores, Freelancer y clientes, centralizando la disponibilidad, la reputación mediante alias e historial, y el seguimiento de acuerdos por etapas.
 
@@ -26,7 +26,7 @@ Muchos estudiantes y perfiles técnicos encuentran en las asesorías académicas
 | **Tutor** | Brinda asesorías académicas o técnicas | Una agenda clara donde pueda publicar, concertar y organizar sus horarios y sesiones |
 | **Freelancer** | Realiza tareas, ejercicios o proyectos | Operar bajo un alias público para cuidar su privacidad, construir historial/rating y tener certeza de que se avance en orden |
 | **Cliente** | Quien solicita asesorías, tareas o proyectos | Encontrar perfiles confiables por su historial y calificación, y tener visibilidad del avance y entrega de lo pedido |
-| **Gerente / Administrador** | Administra y supervisa la plataforma | Gestionar usuarios/roles, revisar incidencias y ver el estado general de la actividad |
+| ** Administrador** | Administra y supervisa la plataforma | Gestionar usuarios/roles, revisar incidencias y ver el estado general de la actividad |
 
 ## Alcance del MVP 
 
@@ -41,7 +41,7 @@ Muchos estudiantes y perfiles técnicos encuentran en las asesorías académicas
   3. Confirmación de la otra parte (recepción/conformidad y cierre, con calificación)
 - Despliegue en producción con CI/CD y monitoreo básico
 
-### FUera del alcance (por ahora)
+### Fuera del alcance (por ahora)
 
 - ❌ Pasarela de pagos integrada, cobros automáticos o custodia bancaria de fondos
 - ❌ Notificaciones por correo electrónico o WhatsApp
@@ -49,7 +49,7 @@ Muchos estudiantes y perfiles técnicos encuentran en las asesorías académicas
 - ❌ App móvil nativa
 - ❌ Resolución automatizada de disputas o reembolsos desde la app
 
-## Métricas de exito del MVP
+## Métricas de éxito del MVP
 
 - Un cliente puede consultar perfiles (con alias, rating e historial) y agendar una asesoría o solicitar un trabajo en **menos de 3 minutos**.
 - Un acuerdo completa su ciclo de confirmaciones (50% → carga/entrega → confirmación final) con **trazabilidad de estados sin ambigüedades** en la plataforma.
