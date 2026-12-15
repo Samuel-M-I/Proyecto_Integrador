@@ -11,26 +11,43 @@
  *   node scripts/crear-backlog.mjs                         # usa el repo de la carpeta actual
  *   node scripts/crear-backlog.mjs --repo usuario/repo     # indica el repo explícitamente
  *   node scripts/crear-backlog.mjs --file otro/backlog.json
+ *   node scripts/crear-backlog.mjs --update                # también actualiza los issues que ya existen
  *
- * Es idempotente: si un issue con el mismo título ya existe, lo omite;
- * las etiquetas se actualizan y los milestones existentes no se duplican.
+ * Los issues se identifican por su código (HU-03, T-01...), no por el título completo.
+ * Sin --update, los que ya existen se omiten y solo se crean los nuevos.
+ * Con --update, se actualizan su título, descripción, milestone y etiquetas
+ * (sin tocar si están abiertos o cerrados). Las etiquetas y milestones nunca se duplican.
  * No agrega los issues al tablero (GitHub Projects): eso se hace desde el tablero
  * con "Add items" o con la automatización "Auto-add to project".
  */
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
+const update = args.includes('--update');
+const pauseMs = Number(process.env.PAUSA_MS ?? 1000);
 const valueOf = (flag) => {
   const i = args.indexOf(flag);
   return i >= 0 ? args[i + 1] : null;
 };
 
 const here = dirname(fileURLToPath(import.meta.url));
-const backlogPath = resolve(valueOf('--file') ?? resolve(here, '../docs/backlog.json'));
+const explicitFile = valueOf('--file');
+const candidates = explicitFile
+  ? [resolve(explicitFile)]
+  : [resolve(here, '../docs/backlog.json'), resolve(here, '../backlog.json'), resolve(here, 'backlog.json')];
+const backlogPath = candidates.find((p) => existsSync(p));
+if (!backlogPath) {
+  console.error(
+    '✖ No encontré backlog.json. Busqué en:\n' +
+      candidates.map((p) => `  - ${p}`).join('\n') +
+      '\n\nColócalo en docs/backlog.json o indica la ruta con --file <ruta>.',
+  );
+  process.exit(1);
+}
 const backlog = JSON.parse(readFileSync(backlogPath, 'utf-8'));
 
 const PRIORITY_COLORS = { imprescindible: 'B60205', importante: 'FBCA04', deseable: '0E8A16' };
@@ -111,35 +128,58 @@ async function main() {
   }
 
   // 3) Issues
-  const existingIssues = dryRun
-    ? new Set()
-    : new Set(
-        gh(['issue', 'list', '--state', 'all', '--limit', '1000', '--json', 'title', '-q', '.[].title', '--repo', slug])
-          .split('\n')
-          .filter(Boolean),
-      );
+  const idOf = (title) => title.split(' · ')[0];
+  const existingIssues = new Map();
+  if (!dryRun) {
+    const list = JSON.parse(
+      gh(['issue', 'list', '--state', 'all', '--limit', '1000', '--json', 'number,title,labels', '--repo', slug]),
+    );
+    for (const issue of list) existingIssues.set(idOf(issue.title), issue);
+  }
+  const managedPrefixes = ['epica: ', 'prioridad: ', 'SP-'];
+  const isManaged = (name) => managedPrefixes.some((p) => name.startsWith(p)) || name === 'historia' || name === 'tarea';
+
   console.log(`\nIssues (${backlog.stories.length})`);
   let created = 0;
+  let updated = 0;
   let skipped = 0;
   for (const s of backlog.stories) {
     const title = issueTitle(s);
-    if (existingIssues.has(title)) {
-      console.log(`  · ${title} (ya existe)`);
-      skipped++;
+    const desired = labelsOf(s);
+    const found = existingIssues.get(s.id);
+
+    if (found) {
+      if (!update) {
+        console.log(`  · ${title} (ya existe, omitido)`);
+        skipped++;
+        continue;
+      }
+      console.log(`  · ${title} (actualizado)`);
+      if (!dryRun) {
+        const editArgs = ['issue', 'edit', String(found.number), '--title', title, '--body', issueBody(s), '--milestone', sprintTitle(s.sprint), '--repo', slug];
+        for (const label of desired) editArgs.push('--add-label', label);
+        for (const old of found.labels.map((l) => l.name)) {
+          if (isManaged(old) && !desired.includes(old)) editArgs.push('--remove-label', old);
+        }
+        gh(editArgs);
+        if (pauseMs > 0) await sleep(pauseMs);
+      }
+      updated++;
       continue;
     }
+
     console.log(`  · ${title}  [${s.sp} SP · ${s.priority} · ${sprintTitle(s.sprint)}]`);
     if (!dryRun) {
       const issueArgs = ['issue', 'create', '--title', title, '--body', issueBody(s), '--milestone', sprintTitle(s.sprint), '--repo', slug];
-      for (const label of labelsOf(s)) issueArgs.push('--label', label);
+      for (const label of desired) issueArgs.push('--label', label);
       gh(issueArgs);
-      await sleep(1000); // evita los límites de velocidad de GitHub
+      if (pauseMs > 0) await sleep(pauseMs); // evita los límites de velocidad de GitHub
     }
     created++;
   }
 
-  console.log(`\n${dryRun ? 'Se crearían' : 'Creados'}: ${created} issues · omitidos: ${skipped}`);
-  if (dryRun) console.log('Ejecuta el script sin --dry-run para crearlos de verdad.');
+  console.log(`\n${dryRun ? 'Se crearían' : 'Creados'}: ${created} · ${dryRun ? 'se actualizarían' : 'actualizados'}: ${updated} · omitidos: ${skipped}`);
+  if (dryRun) console.log('Ejecuta el script sin --dry-run para aplicarlo de verdad.');
 }
 
 main();
