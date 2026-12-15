@@ -37,7 +37,10 @@
       "title": "Tablero y backlog cargado",
       "story": "Como Scrum Master quiero el backlog en GitHub Projects para que el equipo vea el avance.",
       "criteria": ["Existe un Project con las columnas Backlog, Ready, In progress, Review y Done", "Las historias están cargadas con épica, sprint, story points y prioridad", "Están creados los milestones de los sprints"] },
-
+    { "id": "T-06", "epic": "E0", "sprint": 0, "sp": 1, "type": "tarea", "priority": "imprescindible",
+      "title": "Esqueleto de Angular",
+      "story": "Como desarrollador quiero un proyecto Angular base para empezar a construir las pantallas.",
+      "criteria": ["Existe app/web con un proyecto Angular standalone y Angular Material instalado","npm start levanta la app en http://localhost:4200","npm run build compila sin errores","npm test ejecuta las pruebas unitarias y pasan",".gitignore cubre node_modules y .angular"] },
     { "id": "HU-01", "epic": "E1", "sprint": 1, "sp": 1, "priority": "imprescindible",
       "title": "Crear el administrador con un seed",
       "story": "Como administrador quiero que exista mi cuenta inicial para poder entrar y gestionar la plataforma.",
