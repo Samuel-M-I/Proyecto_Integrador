@@ -1,4 +1,4 @@
-# 03 Arquitectura
+# 04 Arquitectura
 
 ## Vista general
 
@@ -18,8 +18,6 @@ flowchart LR
     GH["GitHub Actions<br/>CI/CD"] -.->|build + deploy| W
     GH -.->|build + deploy| A
 ```
-
-# 03 Arquitectura
 
 ## Stack
 
@@ -51,25 +49,24 @@ app/api/
 │   ├── middlewares/
 │   │   ├── authenticate.ts     # verifica JWT, carga el usuario y rechaza cuentas desactivadas
 │   │   ├── activeRole.ts       # lee el modo activo (header X-Active-Role) y lo valida contra user.roles
-│   │   ├── authorize.ts        # authorize('client') / authorize('tutor', 'freelancer')
+│   │   ├── authorize.ts        # authorize('client') / authorize('freelancer')
 │   │   ├── validate.ts         # valida body, params y query con zod
 │   │   └── errorHandler.ts
 │   ├── utils/                  # AppError, logger (pino), metrics (prom-client)
 │   ├── types/
 │   │   ├── express.d.ts        # extiende Request con user y activeRole
-│   │   └── roles.ts            # type Role = 'admin' | 'tutor' | 'freelancer' | 'client'
+│   │   └── roles.ts            # type Role = 'admin' | 'freelancer' | 'client'
 │   ├── modules/
 │   │   ├── auth/               # register, login, me
 │   │   ├── users/              # cuentas, roles, activar/desactivar (admin) + modelo User
-│   │   ├── tutors/             # perfil de tutor, disponibilidad, catálogo
 │   │   ├── freelancers/        # perfil con alias, bio, skills, catálogo público
 │   │   ├── agreements/         # solicitud → acuerdo, estados e hitos de pago
-│   │   ├── deliverables/       # carga de entregables / asesoría dada
+│   │   ├── deliverables/       # carga de entregables (enlace externo)
 │   │   ├── ratings/            # calificaciones posteriores al cierre
 │   │   ├── disputes/           # incidencias y su resolución por el administrador
 │   │   └── metrics/            # dashboard de indicadores
 │   ├── scripts/
-│   │   └── seed.ts             # crea el administrador
+│   │   └── seed.ts             # crea el administrador y datos de ejemplo
 │   ├── app.ts                  # crea la app de Express (sin listen → testeable)
 │   └── server.ts               # conecta a la base de datos y llama a listen
 ├── tsconfig.json               # strict: true
@@ -94,7 +91,7 @@ agreements/
 |---|---|---|
 | `*.routes.ts` | Definir el verbo y la URL, aplicar middlewares (auth, rol activo, validate) | Tener lógica de negocio |
 | `*.controller.ts` | Leer `req` y responder con `res` | Hablar directamente con Mongoose |
-| `*.service.ts` | Reglas de negocio (propiedad de datos, solapamiento de horarios, transiciones) | Conocer `req` y `res` |
+| `*.service.ts` | Reglas de negocio (propiedad de datos, transiciones, auto-operación) | Conocer `req` y `res` |
 | `*.model.ts` | Esquema, validaciones e índices | Contener reglas de negocio |
 | `*.schema.ts` | Contrato de entrada (zod) y tipos inferidos | — |
 | `*.dto.ts` | Transformar documentos en respuestas según quién consulta | Exponer campos que no se deban ver |
@@ -104,27 +101,26 @@ agreements/
 1. **Una sola máquina de estados.** Las transiciones válidas viven solo en `agreements.states.ts`, y el servicio es el único que cambia el estado. Así la regla "secuencia estricta sin saltos" se garantiza en un único lugar y se prueba fácil.
 2. **Multi-rol con modo activo.** El JWT lleva el arreglo `roles`. El frontend envía el modo activo en el header `X-Active-Role`; `activeRole` lo valida contra ese arreglo y `authorize` decide con el rol activo, no con todos los roles del usuario.
 3. **Privacidad en la capa de salida.** Los DTO (`toPublicDTO`, `toOwnerDTO`, `toAdminDTO`) son la única forma de responder. Nunca se devuelve un documento de Mongoose directamente; así no se filtran nombre ni correo del Freelancer por olvido.
-4. **Reglas de propiedad en el servicio, no en las rutas.** Aplican el "solo sus propios datos" (🔒), la no auto-operación, la no auto-calificación y el no solapamiento de asesorías.
-5. **`users` es dueño de la identidad; `tutors` y `freelancers` son perfiles separados.** El perfil de Freelancer guarda `userId` como dato interno que nunca se serializa; así una misma cuenta puede tener ambos perfiles sin que se correlacionen públicamente.
+4. **Reglas de propiedad en el servicio, no en las rutas.** Aplican el "solo sus propios datos" (🔒), la no auto-operación y la no auto-calificación.
+5. **`users` es dueño de la identidad; `freelancers` es un perfil.** Los datos reales viven solo en `users`; el catálogo usa el id del perfil o el alias, nunca el id de usuario.
 6. **Tipos compartidos desde zod.** Cada tipo de entrada se obtiene con `z.infer<typeof schema>`; no se escriben interfaces duplicadas a mano.
 7. **Desactivar, no borrar.** Los usuarios llevan un campo `active`; `authenticate` rechaza cuentas desactivadas en cada petición.
+8. **Preparado para el rol Tutor.** Agregarlo después significa sumar un módulo `tutors` y la rama de asesorías en `agreements`, sin cambiar el flujo de hitos (ver Roadmap en `01-vision.md`).
 
 ### Máquina de estados del acuerdo
-
-Propuesta de estados. Los de la regla de negocio original son `EN_PROGRESO`, `ENTREGADO`, `CERRADO` y `EN_DISPUTA`; los demás cubren los huecos de la etapa inicial y las cancelaciones.
 
 ```mermaid
 stateDiagram-v2
     [*] --> PENDIENTE: Cliente crea solicitud
-    PENDIENTE --> RECHAZADO: Proveedor rechaza
-    PENDIENTE --> ACEPTADO: Proveedor acepta
+    PENDIENTE --> RECHAZADO: Freelancer rechaza
+    PENDIENTE --> ACEPTADO: Freelancer acepta
     ACEPTADO --> ANTICIPO_REPORTADO: Hito 1A (cliente)
     ACEPTADO --> CANCELADO: Cancelación sin fricción
-    ANTICIPO_REPORTADO --> EN_PROGRESO: Hito 1B (proveedor)
+    ANTICIPO_REPORTADO --> EN_PROGRESO: Hito 1B (freelancer)
     ANTICIPO_REPORTADO --> CANCELADO: Cancelación sin fricción
-    EN_PROGRESO --> ENTREGADO: Hito 2 (proveedor)
+    EN_PROGRESO --> ENTREGADO: Hito 2 (freelancer)
     ENTREGADO --> SALDO_REPORTADO: Hito 3A (cliente)
-    SALDO_REPORTADO --> CERRADO: Hito 3B (proveedor)
+    SALDO_REPORTADO --> CERRADO: Hito 3B (freelancer)
     EN_PROGRESO --> EN_DISPUTA: Incidencia
     ENTREGADO --> EN_DISPUTA: Incidencia
     SALDO_REPORTADO --> EN_DISPUTA: Incidencia
@@ -167,21 +163,19 @@ Prefijo `/api`. El rol indica el modo activo requerido.
 | auth | `POST /auth/register` | público | Crea la cuenta con uno o más roles |
 | auth | `POST /auth/login` · `GET /auth/me` | público · autenticado | Inicio de sesión y datos propios |
 | users | `GET/PATCH /users`, `PATCH /users/:id/active` | admin | Gestión de cuentas, roles y suspensión |
-| tutors | `GET /tutors`, `GET /tutors/:id` | todos | Catálogo y horarios disponibles |
-| tutors | `PUT /tutors/me`, `PUT /tutors/me/availability` | tutor | Editar perfil y disponibilidad |
-| freelancers | `GET /freelancers`, `GET /freelancers/:alias` | todos | Catálogo público (solo alias e historial) |
+| freelancers | `GET /freelancers`, `GET /freelancers/:alias` | todos | Catálogo público (solo alias, habilidades e historial) |
 | freelancers | `PUT /freelancers/me` | freelancer | Editar alias, bio y skills |
-| agreements | `POST /agreements` | client | Crear solicitud de asesoría o trabajo |
+| agreements | `POST /agreements` | client | Crear solicitud de trabajo con monto propuesto |
 | agreements | `GET /agreements`, `GET /agreements/:id` | participantes, admin | Detalle, estado y trazabilidad |
-| agreements | `POST /agreements/:id/accept` · `/reject` | tutor / freelancer | Aceptar o rechazar solicitud entrante |
-| agreements | `POST /agreements/:id/milestones/1a` · `/3a` | client | Reportar anticipo y confirmar conformidad con saldo |
-| agreements | `POST /agreements/:id/milestones/1b` · `/3b` | tutor / freelancer | Confirmar recepción del anticipo y cerrar |
+| agreements | `POST /agreements/:id/accept` · `/reject` | freelancer | Aceptar o rechazar solicitud entrante |
+| agreements | `POST /agreements/:id/milestones/1a` · `/3a` | client | Reportar anticipo y dar conformidad con saldo |
+| agreements | `POST /agreements/:id/milestones/1b` · `/3b` | freelancer | Confirmar recepción del anticipo y cerrar |
 | agreements | `POST /agreements/:id/cancel` | participantes | Solo antes de confirmar el anticipo |
-| deliverables | `POST /agreements/:id/deliverable` | tutor / freelancer | Hito 2: cargar entregable o marcar asesoría dada |
+| deliverables | `POST /agreements/:id/deliverable` | freelancer | Hito 2: cargar el enlace del entregable |
 | ratings | `POST /agreements/:id/rating` | participantes | Una sola calificación, solo con acuerdo `CERRADO` |
 | disputes | `POST /agreements/:id/disputes` | participantes | Abrir incidencia (pasa a `EN_DISPUTA`) |
 | disputes | `GET /disputes`, `POST /disputes/:id/resolve` | admin | Revisar y resolver |
-| metrics | `GET /metrics/dashboard` | admin, tutor, freelancer | Indicadores del sistema o propios |
+| metrics | `GET /metrics/dashboard` | admin, freelancer | Indicadores del sistema o propios |
 | metrics | `GET /metrics` | interno | Endpoint de prom-client para monitoreo |
 
 > Los nombres de rutas son una propuesta; lo importante es que coincidan con la matriz de permisos de `02-roles-permisos.md`.
@@ -194,8 +188,8 @@ app/web/src/app/
 ├── shared/       # componentes y pipes reutilizables (tarjeta de perfil, estado del acuerdo, calificación)
 ├── layout/       # shell con toolbar, sidenav según el rol activo y switch de modo
 └── features/     # una carpeta por pantalla o dominio, cargadas con lazy loading
-    ├── auth/  catalog/  tutor-profile/  freelancer-profile/
-    ├── agreements/  availability/  ratings/  disputes/
+    ├── auth/  catalog/  freelancer-profile/
+    ├── agreements/  ratings/  disputes/
     ├── dashboard/  admin/
 ```
 
@@ -222,7 +216,7 @@ app/web/src/app/
 
 ## Convenciones
 
-- Códigos de rol en minúscula: `admin`, `tutor`, `freelancer`, `client`.
+- Códigos de rol en minúscula: `admin`, `freelancer`, `client`.
 - Estados del acuerdo en `MAYÚSCULAS_CON_GUION_BAJO`.
 - Archivos de módulo con el patrón `<modulo>.<capa>.ts`.
 - Errores de negocio lanzados con `AppError(status, message)`; solo `errorHandler` responde errores.
