@@ -1,4 +1,4 @@
-# 📚 Documentación de {Nombre de la página web}
+# 📚 Documentación de Proyex
 
 | # | Documento | Qué responde |
 |---|---|---|

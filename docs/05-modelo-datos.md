@@ -1,4 +1,4 @@
-# 06 · Modelo de datos
+# 05 · Modelo de datos
 
 ## Diagrama
 
@@ -126,7 +126,7 @@ erDiagram
 
 ## Reglas que el modelo no puede garantizar solo
 
-Estas viven en el service (ver `04-arquitectura.md`), pero el modelo las hace posibles:
+Estas viven en el service (ver [`04-arquitectura.md`](./04-arquitectura.md)), pero el modelo las hace posibles:
 
 - **Alias protegido:** solo se puede cambiar si `stats.completedCount === 0`.
 - **Condiciones congeladas:** una vez confirmado el anticipo (`EN_PROGRESO`), `amount` y `description` no se modifican.

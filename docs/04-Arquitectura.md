@@ -105,7 +105,7 @@ agreements/
 5. **`users` es dueño de la identidad; `freelancers` es un perfil.** Los datos reales viven solo en `users`; el catálogo usa el id del perfil o el alias, nunca el id de usuario.
 6. **Tipos compartidos desde zod.** Cada tipo de entrada se obtiene con `z.infer<typeof schema>`; no se escriben interfaces duplicadas a mano.
 7. **Desactivar, no borrar.** Los usuarios llevan un campo `active`; `authenticate` rechaza cuentas desactivadas en cada petición.
-8. **Preparado para el rol Tutor.** Agregarlo después significa sumar un módulo `tutors` y la rama de asesorías en `agreements`, sin cambiar el flujo de hitos (ver Roadmap en `01-vision.md`).
+8. **Preparado para el rol Tutor.** Agregarlo después significa sumar un módulo `tutors` y la rama de asesorías en `agreements`, sin cambiar el flujo de hitos (ver Roadmap en [`01-vision.md`](./01-vision.md)).
 
 ### Máquina de estados del acuerdo
 
@@ -178,7 +178,7 @@ Prefijo `/api`. El rol indica el modo activo requerido.
 | metrics | `GET /metrics/dashboard` | admin, freelancer | Indicadores del sistema o propios |
 | metrics | `GET /metrics` | interno | Endpoint de prom-client para monitoreo |
 
-> Los nombres de rutas son una propuesta; lo importante es que coincidan con la matriz de permisos de `02-roles-permisos.md`.
+> Los nombres de rutas son una propuesta; lo importante es que coincidan con la matriz de permisos de [`02-roles-permisos.md`](02-roles-permisos.md).
 
 ## Arquitectura del frontend
 
