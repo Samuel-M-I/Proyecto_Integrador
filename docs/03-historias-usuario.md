@@ -12,7 +12,7 @@ Si falta tiempo, el backlog se recorta **de abajo hacia arriba**. El flujo de hi
 
 | Prioridad | Qué incluye | SP |
 |---|---|:-:|
-| **Imprescindible** | Sin esto el MVP no funciona: autenticación con roles, perfil con alias, catálogo, flujo completo de hitos, despliegue. | 65 |
+| **Imprescindible** | Sin esto el MVP no funciona: autenticación con roles, perfil con alias, catálogo, flujo completo de hitos, despliegue. | 66 |
 | **Importante** | Completa la propuesta de valor: calificaciones, cancelación, indicadores, gestión de cuentas, seguridad y métricas. | 17 |
 | **Deseable** | Suma valor pero el MVP se sostiene sin ello: disputas y sus pantallas, test e2e. | 14 |
 
@@ -20,7 +20,7 @@ Si falta tiempo, el backlog se recorta **de abajo hacia arriba**. El flujo de hi
 
 | Épica | Nombre | Historias | SP |
 |---|---|---|---|
-| E0 | Sprint 0 · Setup | T-01, T-02, T-03, T-04, T-05 | 7 |
+| E0 | Sprint 0 · Setup | T-01, T-02, T-03, T-04, T-05, T-06 | 8 |
 | E1 | Autenticación y roles | HU-01, HU-02, HU-03, HU-04, HU-05, HU-08 | 15 |
 | E2 | Administración y panel | HU-22, HU-23 | 6 |
 | E3 | Freelancers | HU-06, HU-07, HU-14 | 10 |
@@ -31,7 +31,7 @@ Si falta tiempo, el backlog se recorta **de abajo hacia arriba**. El flujo de hi
 
 ## Backlog por sprint
 
-### Sprint 0 · Descubrimiento y setup (clase 1) · 7 SP
+### Sprint 0 · Descubrimiento y setup (clase 1) · 8 SP
 
 **Objetivo del sprint:** El equipo tiene la documentación aprobada, el backlog estimado y un repo que corre localmente con Mongo, una API en TypeScript con /health y CI en verde.
 
@@ -81,6 +81,17 @@ Si falta tiempo, el backlog se recorta **de abajo hacia arriba**. El flujo de hi
 - [ ] Existe un Project con las columnas Backlog, Ready, In progress, Review y Done
 - [ ] Las historias están cargadas con épica, sprint, story points y prioridad
 - [ ] Están creados los milestones de los sprints
+
+#### T-06 · Esqueleto de Angular  `Sprint 0 · Setup` `1 SP` `imprescindible`
+
+> Como desarrollador quiero un proyecto Angular base para empezar a construir las pantallas.
+
+**Criterios de aceptación**
+- [ ] Existe app/web con un proyecto Angular standalone y Angular Material instalado
+- [ ] npm start levanta la app en http://localhost:4200
+- [ ] npm run build compila sin errores
+- [ ] npm test ejecuta las pruebas unitarias y pasan
+- [ ] .gitignore cubre node_modules y .angular
 
 ### Sprint 1 · Identidad y perfiles (clase 2) · 20 SP
 
@@ -394,4 +405,4 @@ Si falta tiempo, el backlog se recorta **de abajo hacia arriba**. El flujo de hi
 - [ ] Está documentado en el README cómo ejecutarlo
 
 ---
-**Total del backlog:** 33 ítems · 96 story points.
+**Total del backlog:** 34 ítems · 97 story points.
