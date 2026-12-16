@@ -1,6 +1,6 @@
 # 02 · Roles y permisos
 
-{Nombre de la página web} usa **control de acceso basado en roles con múltiples roles (RBAC multi-rol)**. Cada usuario puede tener más de un rol; para saber cuál está usando, el frontend tiene un **switch de modo** y envía el modo activo en cada petición.
+**Proyex** usa **control de acceso basado en roles con múltiples roles (RBAC multi-rol)**. Cada usuario puede tener más de un rol; para saber cuál está usando, el frontend tiene un **switch de modo** y envía el modo activo en cada petición.
 
 | Rol | Código en el sistema | Cómo se crea |
 |---|---|---|

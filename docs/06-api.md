@@ -1,4 +1,4 @@
-# 05 · Contrato de la API
+# 06 · Contrato de la API
 
 - **Base URL local:** `http://localhost:3000`
 - **Formato:** JSON

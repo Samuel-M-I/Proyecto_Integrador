@@ -77,7 +77,7 @@ Una historia está terminada si:
 - [ ] El CI está en verde (lint + `tsc` + tests)
 - [ ] Tiene tests para la lógica nueva, sobre todo reglas de negocio y transiciones de estado
 - [ ] No hay `console.log` de depuración ni secretos en el código
-- [ ] La documentación está actualizada si cambió la API o el modelo (`docs/06-api.md`, `docs/05-modelo-datos.md`)
+- [ ] La documentación está actualizada si cambió la API o el modelo ([`docs/06-api.md`](06-api.md), [`docs/05-modelo-datos.md`](./05-modelo-datos.md))
 
 > **Si el compañero no revisa en 48 horas:** se puede fusionar con el CI en verde, dejando anotado en el PR que no hubo revisión. Así el trabajo no se bloquea y queda constancia.
 
