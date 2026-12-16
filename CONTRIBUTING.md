@@ -97,6 +97,7 @@ Requisitos: **Node 22**, **Docker** y **Git**.
 git clone <url-del-repo>
 cd <repo>/app
 
+cp .env.example .env          #Se recomienda cambiar las contraseñas con openssl rand -hex 24 por cuestiones de seguridad 
 docker compose up -d          # MongoDB y mongo-express
 
 cd api

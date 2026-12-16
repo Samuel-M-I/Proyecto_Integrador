@@ -1,0 +1,2 @@
+# Saltos de línea LF en todo el repo (evita problemas con scripts y archivos montados en Docker).
+* text=auto eol=lf
