@@ -1,16 +1,26 @@
+# SOLO PARA DESARROLLO LOCAL.
+# En producción la base de datos es MongoDB Atlas y mongo-express no se despliega
+# (ver docs/adr/0001-mongodb.md y la historia HU-26).
+#
+
 services:
   mongo:
-    image: mongo:7
+    image: mongo:7.0
     container_name: Proyex-mongo
     restart: unless-stopped
     ports:
-      - "27017:27017"
+      - "127.0.0.1:27017:27017"
     environment:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER:?Define MONGO_ROOT_USER en app/.env}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?Define MONGO_ROOT_PASSWORD en app/.env}
-      MONGO_INITDB_DATABASE: Proyex
+      # Los usa mongo-init/01-create-app-user.js para crear el usuario de la API.
+      MONGO_APP_DB: ${MONGO_APP_DB:-proyex}
+      MONGO_APP_USER: ${MONGO_APP_USER:?Define MONGO_APP_USER en app/.env}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?Define MONGO_APP_PASSWORD en app/.env}
     volumes:
       - mongo_data:/data/db
+      # Monta los scripts de inicialización de la base de datos (creación de usuario y colecciones).
+      - ./mongo-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
@@ -18,16 +28,18 @@ services:
       retries: 5
 
   mongo-express:
-    image: mongo-express:1
+    image: mongo-express:1.0.2-20-alpine3.19
     container_name: Proyex-mongo-express
     restart: unless-stopped
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     environment:
       ME_CONFIG_MONGODB_URL: "mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongo:27017/?authSource=admin"
       ME_CONFIG_BASICAUTH: "true"
       ME_CONFIG_BASICAUTH_USERNAME: ${MONGO_EXPRESS_USER:?Define MONGO_EXPRESS_USER en app/.env}
       ME_CONFIG_BASICAUTH_PASSWORD: ${MONGO_EXPRESS_PASSWORD:?Define MONGO_EXPRESS_PASSWORD en app/.env}
+    security_opt:
+      - no-new-privileges:true
     depends_on:
       mongo:
         condition: service_healthy
