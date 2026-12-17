@@ -1,6 +1,6 @@
 # Guía de contribución
 
-Cómo trabajamos en el código de {Nombre de la página web}. Para el contexto del producto, empieza por [`docs/README.md`](./docs/README.md); para el proceso de equipo, ver [`docs/07-scrum.md`](./docs/07-scrum.md).
+Cómo trabajamos en el código de Proyex. Para el contexto del producto, empieza por [`docs/README.md`](./docs/README.md); para el proceso de equipo, ver [`docs/07-scrum.md`](./docs/07-scrum.md).
 
 ## Ciclo de trabajo de una historia
 

@@ -9,7 +9,6 @@
 | 05 | [Modelo de datos](./05-modelo-datos.md) | ¿Qué guardamos y cómo se relaciona? |
 | 06 | [API](./06-api.md) | ¿Qué endpoints existen y qué responden? |
 | 07 | [Scrum](./07-scrum.md) | ¿Cómo trabajamos como equipo? |
-| 08 | [Rúbrica](./08-rubrica.md) | ¿Cómo se evalúa? |
 | ADR | [Decisiones de arquitectura](./adr/) | ¿Por qué elegimos lo que elegimos? |
 
 > El backlog en formato máquina está en [`backlog.json`](./backlog.json); `03-historias-usuario.md` se genera a partir de él.
