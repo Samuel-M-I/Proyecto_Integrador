@@ -9,8 +9,8 @@ const envSchema = z.object({
     MONGODB_URI:z
     .string()
     .min(1,'MONGODB_URI es obligatoria')
-    .refine((val)=>val.startsWith('mongodb://'),
-    'MONGODB_URI debe inciar con mongodb://'
+    .refine((val)=>val.startsWith('mongodb://')||val.startsWith('mongodb+srv://'),
+    'MONGODB_URI debe inciar con mongodb:// o mongodb+srv://'
     )
     
 });
