@@ -1,7 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it, vi } from 'vitest';
 import { app } from './app';
-import { afterEach } from 'node:test';
+import { afterEach } from 'vitest'
 import * as db from './config/db';
 
 describe('GET /health', () => {
