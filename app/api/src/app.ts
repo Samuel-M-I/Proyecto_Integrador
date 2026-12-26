@@ -1,5 +1,7 @@
 import express from 'express';
 import { getDBStatus } from './config/db';
+import { authRouter } from './modules/auth/auth.routes';
+import { errorHandler } from './middlewares/errorHandler';
 
 const app = express();
 
@@ -17,4 +19,8 @@ app.get('/health', (req,res)=>{
     }
     res.status(503).json({status:'error',db: estado });
 });
+
+app.use('/api/auth',authRouter);
+
+app.use(errorHandler)
 export {app};

@@ -10,8 +10,9 @@ const envSchema = z.object({
     .string()
     .min(1,'MONGODB_URI es obligatoria')
     .refine((val)=>val.startsWith('mongodb://')||val.startsWith('mongodb+srv://'),
-    'MONGODB_URI debe inciar con mongodb:// o mongodb+srv://'
-    )
+    'MONGODB_URI debe iniciar con mongodb:// o mongodb+srv://'),
+    JWT_SECRET: z.string().min(32,'La llave debe tener un minimo de 32 caracteres'),
+    JWT_EXPIRES_IN: z.string().default('8h')
     
 });
 //Recibo el .env

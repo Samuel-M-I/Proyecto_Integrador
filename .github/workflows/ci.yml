@@ -8,6 +8,7 @@ jobs:
         working-directory: app/api
     env:
       MONGODB_URI: mongodb://localhost:27017/proyex_test
+      JWT_SECRET: f6cba95ea5d847bc53702fcaf23e12d00f866a359d20833b4b23cf30917ddc1d
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
