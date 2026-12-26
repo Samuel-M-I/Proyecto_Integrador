@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import * as authService from './auth.services';
+import * as authService from './auth.service';
 import { RegisterInput } from "./auth.schema";
 
 
