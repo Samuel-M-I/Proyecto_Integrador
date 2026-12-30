@@ -24,7 +24,7 @@ const userSchema = new Schema<User>(
       enum: USER_ROLES,
       validate:{
         validator: (roles: UserRole[])=> roles.length > 0,
-        message: 'El ususario debetern al menos un rol'
+        message: 'El usuario debe tener al menos un rol'
       }},
     phone: {type: String,trim: true},
     active: {type: Boolean,required: true,default: true}},

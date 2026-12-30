@@ -12,4 +12,10 @@ export const registerSchema = z.object({
 
 });
 
+export const LoginSchema = z.object({
+    email: z.string({error: 'El correo es obligatorio'}).trim().toLowerCase().pipe(z.email({error:'El correo no es valido'})),
+    password: z.string({error:'La contraseña es obligatoria'}),
+});
+
 export type RegisterInput= z.infer<typeof registerSchema>
+export type LoginInput = z.infer<typeof LoginSchema>
